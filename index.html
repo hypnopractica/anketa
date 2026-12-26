@@ -56,7 +56,6 @@ textarea,input[type=text]{width:100%;padding:16px 18px;border-radius:14px;border
 textarea{min-height:210px;resize:vertical}
 ::placeholder{color:var(--mute);opacity:.8}
 #other{margin-top:10px}
-.more{color:var(--warm);font-size:14.5px;margin:10px 0 0}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:26px}
 .err{color:var(--warm);margin:16px 0 0}
 .gift{border:1px dashed var(--warm);border-radius:20px;padding:clamp(20px,5vw,32px);margin:28px 0}
@@ -140,7 +139,7 @@ function draw(focus=true){
   const q=Q[st.i],a=get(),b=$('body');b.replaceChildren();$('err').hidden=true;
   $('count').textContent=(st.i+1)+' из '+Q.length;$('must').textContent=q.r?'':'можно пропустить';$('fill').style.width=(st.i/Q.length*100)+'%';
   $('qs').textContent=q.s;$('qt').textContent=q.t;$('qh').textContent=q.h||(q.k==='many'?(q.m?'Выберите до '+q.m:'Можно несколько'):'');
-  if(q.k==='text'){const n=document.createElement('p');n.className='more';n.textContent='Чем подробнее, тем лучше. Пишите столько, сколько хочется.';b.append(field(q,a,'textarea'),n)}
+  if(q.k==='text')b.append(field(q,a,'textarea'));
   else if(q.k==='line')b.append(field(q,a,'input'));
   else{
     const w=document.createElement('div');w.className='opts';w.setAttribute('role',q.k==='one'?'radiogroup':'group');w.setAttribute('aria-label',q.t);
